@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Telemetry Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <header class="topbar panel">
+      <div>
+        <p class="eyebrow">Autonomous Systems</p>
+        <h1>Vehicle Telemetry Nexus</h1>
+      </div>
+      <div class="topbar-meta">
+        <div class="status-pill" id="connection-status">LINK STABLE</div>
+        <div class="meta-block">
+          <span class="meta-label">Vehicle</span>
+          <strong>VX-24 Helios</strong>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label">Mode</span>
+          <strong id="vehicle-mode">Cruise</strong>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label">Timestamp</span>
+          <strong id="timestamp">--:--:--</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="status-strip panel" aria-label="Telemetry status overview">
+      <div class="status-tile">
+        <span class="meta-label">Speed</span>
+        <strong id="chip-speed">0 km/h</strong>
+      </div>
+      <div class="status-tile">
+        <span class="meta-label">Battery</span>
+        <strong id="chip-battery">0%</strong>
+      </div>
+      <div class="status-tile">
+        <span class="meta-label">Fuel</span>
+        <strong id="chip-fuel">0%</strong>
+      </div>
+      <div class="status-tile">
+        <span class="meta-label">Temperature</span>
+        <strong id="chip-temperature">0°C</strong>
+      </div>
+      <div class="status-tile">
+        <span class="meta-label">GPS Sector</span>
+        <strong id="chip-gps">A1 · 000°</strong>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel hero-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Primary Metric</p>
+            <h2>Velocity Core</h2>
+          </div>
+          <span class="status-chip" id="speed-state">NORMAL</span>
+        </div>
+        <div class="hero-body">
+          <div class="speed-gauge" id="speed-gauge">
+            <div class="gauge-inner">
+              <span class="gauge-value" id="speed-value">0</span>
+              <span class="gauge-unit">km/h</span>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-card">
+              <span class="meta-label">Range Estimate</span>
+              <strong id="range-value">420 km</strong>
+            </div>
+            <div class="hero-stat-card">
+              <span class="meta-label">Power Draw</span>
+              <strong id="power-value">0 kW</strong>
+            </div>
+            <div class="hero-stat-card">
+              <span class="meta-label">Drive Efficiency</span>
+              <strong id="efficiency-value">97%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel telemetry-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live Systems</p>
+            <h2>Health Metrics</h2>
+          </div>
+        </div>
+        <div class="telemetry-cards">
+          <article class="metric-card" data-metric="battery">
+            <div class="metric-header">
+              <h3>Battery</h3>
+              <span class="metric-state" id="battery-state">HEALTHY</span>
+            </div>
+            <div class="metric-readout">
+              <strong id="battery-value">88%</strong>
+              <span id="battery-delta">Stable</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill battery-fill" id="battery-fill"></div>
+            </div>
+          </article>
+
+          <article class="metric-card" data-metric="fuel">
+            <div class="metric-header">
+              <h3>Fuel</h3>
+              <span class="metric-state" id="fuel-state">HEALTHY</span>
+            </div>
+            <div class="metric-readout">
+              <strong id="fuel-value">64%</strong>
+              <span id="fuel-delta">Reserve nominal</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill fuel-fill" id="fuel-fill"></div>
+            </div>
+          </article>
+
+          <article class="metric-card" data-metric="temperature">
+            <div class="metric-header">
+              <h3>Temperature</h3>
+              <span class="metric-state" id="temperature-state">NORMAL</span>
+            </div>
+            <div class="metric-readout">
+              <strong id="temperature-value">72°C</strong>
+              <span id="temperature-delta">Thermals steady</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill temperature-fill" id="temperature-fill"></div>
+            </div>
+          </article>
+
+          <article class="metric-card gps-card" data-metric="gps">
+            <div class="metric-header">
+              <h3>GPS Location</h3>
+              <span class="metric-state state-normal" id="gps-state">TRACKED</span>
+            </div>
+            <div class="metric-readout gps-readout">
+              <strong id="gps-coordinates">12.9716, 77.5946</strong>
+              <span id="gps-delta">Sector A3 · heading 048°</span>
+            </div>
+            <div class="gps-meta-row">
+              <div class="gps-meta-block">
+                <span class="meta-label">Route Sector</span>
+                <strong id="gps-sector">A3</strong>
+              </div>
+              <div class="gps-meta-block">
+                <span class="meta-label">Heading</span>
+                <strong id="gps-heading">048°</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel trend-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Signal History</p>
+            <h2>Telemetry Drift</h2>
+          </div>
+          <span class="meta-label">Last 24 samples</span>
+        </div>
+        <div class="trend-grid">
+          <div class="trend-card">
+            <div class="trend-header">
+              <h3>Speed Profile</h3>
+              <span id="trend-speed-label">0 km/h</span>
+            </div>
+            <svg viewBox="0 0 320 120" class="trend-chart" aria-label="Speed trend chart">
+              <polyline id="speed-trend" points=""></polyline>
+            </svg>
+          </div>
+          <div class="trend-card">
+            <div class="trend-header">
+              <h3>Thermal Load</h3>
+              <span id="trend-temp-label">72°C</span>
+            </div>
+            <svg viewBox="0 0 320 120" class="trend-chart temp-chart" aria-label="Temperature trend chart">
+              <polyline id="temperature-trend" points=""></polyline>
+            </svg>
+          </div>
+          <div class="trend-card route-card">
+            <div class="trend-header">
+              <h3>Map View</h3>
+              <span id="route-label">Sector A3</span>
+            </div>
+            <div class="route-meta-row">
+              <div class="route-meta-block">
+                <span class="meta-label">Destination</span>
+                <strong id="route-destination">Dock 7</strong>
+              </div>
+              <div class="route-meta-block">
+                <span class="meta-label">Distance To Target</span>
+                <strong id="route-distance">1.8 km</strong>
+              </div>
+            </div>
+            <div class="navi-live-grid" aria-label="Navi live data panel">
+              <div class="navi-live-item">
+                <span class="meta-label">Speed</span>
+                <strong id="navi-speed">0 km/h</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Temperature</span>
+                <strong id="navi-temperature">0°C</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Battery</span>
+                <strong id="navi-battery">0%</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Fuel</span>
+                <strong id="navi-fuel">0%</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Mode</span>
+                <strong id="navi-mode">Cruise</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Connection</span>
+                <strong id="navi-connection">LINK STABLE</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Range</span>
+                <strong id="navi-range">0 km</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Power</span>
+                <strong id="navi-power">0 kW</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Timestamp</span>
+                <strong id="navi-timestamp">--:--:--</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Coordinates</span>
+                <strong id="navi-coordinates">0.0000 N, 0.0000 E</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Heading</span>
+                <strong id="navi-heading">000°</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Sector</span>
+                <strong id="navi-sector">A1</strong>
+              </div>
+              <div class="navi-live-item">
+                <span class="meta-label">Destination Distance</span>
+                <strong id="navi-destination-distance">0.0 km</strong>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 220" class="route-map" aria-label="GPS map view">
+              <g id="map-districts"></g>
+              <g class="route-grid-lines">
+                <line x1="40" y1="24" x2="40" y2="196"></line>
+                <line x1="110" y1="24" x2="110" y2="196"></line>
+                <line x1="180" y1="24" x2="180" y2="196"></line>
+                <line x1="250" y1="24" x2="250" y2="196"></line>
+                <line x1="20" y1="50" x2="300" y2="50"></line>
+                <line x1="20" y1="110" x2="300" y2="110"></line>
+                <line x1="20" y1="170" x2="300" y2="170"></line>
+              </g>
+              <g id="map-roads"></g>
+              <g id="route-waypoints"></g>
+              <polyline id="route-trace" points=""></polyline>
+              <g id="route-destination-marker"></g>
+              <g id="route-vehicle-marker"></g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel alerts-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Diagnostics</p>
+            <h2>Event Stream</h2>
+          </div>
+          <span class="status-chip" id="system-status">NOMINAL</span>
+        </div>
+        <div class="alert-summary" id="alert-summary">
+          All telemetry channels operating within expected thresholds.
+        </div>
+        <ul class="event-log" id="event-log">
+          <li>
+            <span class="event-time">BOOT</span>
+            <span class="event-text">Telemetry simulation initialized.</span>
+            <span class="event-severity severity-normal">info</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

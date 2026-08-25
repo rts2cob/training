@@ -1,0 +1,71 @@
+{
+  "runAt": "2026-08-25T06:11:43.000Z",
+  "runner": "VS Code integrated Chromium browser automation",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "01-dashboard-heading",
+      "name": "Renders the dashboard heading",
+      "status": "passed",
+      "video": "videos/01-dashboard-heading/page@622aabcaa2637e1936c30fe55291b719.webm"
+    },
+    {
+      "id": "02-vehicle-identity",
+      "name": "Shows the vehicle identity",
+      "status": "passed",
+      "video": "videos/02-vehicle-identity/page@22a8a80c64beb7b71485c2af29b60771.webm"
+    },
+    {
+      "id": "03-status-overview",
+      "name": "Shows the telemetry status overview",
+      "status": "passed",
+      "video": "videos/03-status-overview/page@eab6904e8ba120412b94f2bc50991664.webm"
+    },
+    {
+      "id": "04-velocity-core",
+      "name": "Renders the velocity core",
+      "status": "passed",
+      "video": "videos/04-velocity-core/page@01af46438121cdfc1e8d6e8cd0c72939.webm"
+    },
+    {
+      "id": "05-health-metrics",
+      "name": "Renders all health metric cards",
+      "status": "passed",
+      "video": "videos/05-health-metrics/page@3d357e2b3a4e39f66044eb67baff9262.webm"
+    },
+    {
+      "id": "06-gps-location",
+      "name": "Renders GPS location telemetry",
+      "status": "passed",
+      "video": "videos/06-gps-location/page@d42363c50dd74922a7778bf6e5678533.webm"
+    },
+    {
+      "id": "07-trend-charts",
+      "name": "Renders both trend charts",
+      "status": "passed",
+      "video": "videos/07-trend-charts/page@aff590f258a650c141397e32073e9859.webm"
+    },
+    {
+      "id": "08-route-map",
+      "name": "Renders the route map and waypoints",
+      "status": "passed",
+      "video": "videos/08-route-map/page@42f81cfd7e2e41850117184a29590eda.webm"
+    },
+    {
+      "id": "09-diagnostics-stream",
+      "name": "Renders the diagnostics stream",
+      "status": "passed",
+      "video": "videos/09-diagnostics-stream/page@aab8aab7385fc37764c106e89fd2889e.webm"
+    },
+    {
+      "id": "10-live-telemetry-update",
+      "name": "Updates timestamp and live telemetry",
+      "status": "passed",
+      "video": "videos/10-live-telemetry-update/page@62ad37937ecf8a492a5f7f7f38a01630.webm"
+    }
+  ]
+}

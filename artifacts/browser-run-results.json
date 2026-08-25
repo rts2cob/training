@@ -1,0 +1,31 @@
+{
+  "runAt": "2026-08-25T06:07:24.116Z",
+  "runner": "VS Code integrated browser automation",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "results": [
+    { "name": "Renders the dashboard heading", "status": "passed" },
+    { "name": "Shows vehicle identity", "status": "passed" },
+    { "name": "Shows a drive mode", "status": "passed" },
+    { "name": "Shows the telemetry overview", "status": "passed" },
+    { "name": "Shows speed in the overview", "status": "passed" },
+    { "name": "Renders Velocity Core", "status": "passed" },
+    { "name": "Renders the battery card", "status": "passed" },
+    { "name": "Renders the fuel card", "status": "passed" },
+    { "name": "Renders the temperature card", "status": "passed" },
+    { "name": "Renders GPS Location", "status": "passed" },
+    { "name": "Renders the speed chart", "status": "passed" },
+    { "name": "Renders the temperature chart", "status": "passed" },
+    { "name": "Renders the GPS map", "status": "passed" },
+    { "name": "Renders all route waypoints", "status": "passed" },
+    { "name": "Renders the destination", "status": "passed" },
+    { "name": "Renders diagnostics", "status": "passed" },
+    { "name": "Shows initialization event", "status": "passed" },
+    { "name": "Shows the live map marker", "status": "passed" },
+    { "name": "Updates the timestamp", "status": "passed" },
+    { "name": "Updates live telemetry", "status": "passed" }
+  ]
+}
