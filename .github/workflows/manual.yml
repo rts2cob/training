@@ -1,1 +1,43 @@
-job to test and create the build .
+name: Validate Vehicle Telemetry Dashboard
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test dashboard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Validate dashboard script
+        run: node --check script.js
+
+      - name: Install Firefox browser
+        run: npx playwright install --with-deps firefox
+
+      - name: Run end-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
