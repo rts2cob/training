@@ -2,15 +2,13 @@ name: Validate Vehicle Telemetry Dashboard
 
 on:
   push:
-    branches:
-      - main
 
 permissions:
   contents: read
 
 jobs:
-  test:
-    name: Test dashboard
+  test-and-build:
+    name: Test and build dashboard
     runs-on: ubuntu-latest
 
     steps:
@@ -28,6 +26,9 @@ jobs:
       - name: Validate dashboard script
         run: node --check script.js
 
+      - name: Build dashboard
+        run: npm run build
+
       - name: Install Firefox browser
         run: npx playwright install --with-deps firefox
 
@@ -41,3 +42,11 @@ jobs:
           name: playwright-report
           path: playwright-report/
           if-no-files-found: ignore
+
+      - name: Upload dashboard build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vehicle-telemetry-build
+          path: dist/
+          if-no-files-found: error
